@@ -79,6 +79,10 @@
           "named": true
         },
         {
+          "type": "interpolatedStringExpr",
+          "named": true
+        },
+        {
           "type": "letExpr",
           "named": true
         },
@@ -346,6 +350,10 @@
           "named": true
         },
         {
+          "type": "interpolatedStringExpr",
+          "named": true
+        },
+        {
           "type": "letExpr",
           "named": true
         },
@@ -553,6 +561,10 @@
         },
         {
           "type": "intLiteralExpr",
+          "named": true
+        },
+        {
+          "type": "interpolatedStringExpr",
           "named": true
         },
         {
@@ -797,6 +809,10 @@
           "named": true
         },
         {
+          "type": "interpolatedStringExpr",
+          "named": true
+        },
+        {
           "type": "letExpr",
           "named": true
         },
@@ -1005,6 +1021,10 @@
         },
         {
           "type": "intLiteralExpr",
+          "named": true
+        },
+        {
+          "type": "interpolatedStringExpr",
           "named": true
         },
         {
@@ -1277,6 +1297,10 @@
           "named": true
         },
         {
+          "type": "interpolatedStringExpr",
+          "named": true
+        },
+        {
           "type": "letExpr",
           "named": true
         },
@@ -1485,6 +1509,10 @@
         },
         {
           "type": "intLiteralExpr",
+          "named": true
+        },
+        {
+          "type": "interpolatedStringExpr",
           "named": true
         },
         {
@@ -1840,6 +1868,10 @@
           "named": true
         },
         {
+          "type": "interpolatedStringExpr",
+          "named": true
+        },
+        {
           "type": "letExpr",
           "named": true
         },
@@ -2150,6 +2182,10 @@
           "named": true
         },
         {
+          "type": "interpolatedStringExpr",
+          "named": true
+        },
+        {
           "type": "letExpr",
           "named": true
         },
@@ -2393,6 +2429,10 @@
           "named": true
         },
         {
+          "type": "interpolatedStringExpr",
+          "named": true
+        },
+        {
           "type": "letExpr",
           "named": true
         },
@@ -2607,6 +2647,10 @@
           "named": true
         },
         {
+          "type": "interpolatedStringExpr",
+          "named": true
+        },
+        {
           "type": "letExpr",
           "named": true
         },
@@ -2813,6 +2857,10 @@
           "named": true
         },
         {
+          "type": "interpolatedStringExpr",
+          "named": true
+        },
+        {
           "type": "letExpr",
           "named": true
         },
@@ -2982,6 +3030,138 @@
     }
   },
   {
+    "type": "externalDeclaration",
+    "named": true,
+    "fields": {
+      "kind": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "alert",
+            "named": false
+          },
+          {
+            "type": "bucket",
+            "named": false
+          },
+          {
+            "type": "cache",
+            "named": false
+          },
+          {
+            "type": "certificate",
+            "named": false
+          },
+          {
+            "type": "collection",
+            "named": false
+          },
+          {
+            "type": "encryptionKey",
+            "named": false
+          },
+          {
+            "type": "environment",
+            "named": false
+          },
+          {
+            "type": "hostname",
+            "named": false
+          },
+          {
+            "type": "identity",
+            "named": false
+          },
+          {
+            "type": "ingress",
+            "named": false
+          },
+          {
+            "type": "native",
+            "named": false
+          },
+          {
+            "type": "network",
+            "named": false
+          },
+          {
+            "type": "notification",
+            "named": false
+          },
+          {
+            "type": "output",
+            "named": false
+          },
+          {
+            "type": "parameter",
+            "named": false
+          },
+          {
+            "type": "provider",
+            "named": false
+          },
+          {
+            "type": "queue",
+            "named": false
+          },
+          {
+            "type": "registry",
+            "named": false
+          },
+          {
+            "type": "scheduler",
+            "named": false
+          },
+          {
+            "type": "secret",
+            "named": false
+          },
+          {
+            "type": "site",
+            "named": false
+          },
+          {
+            "type": "sqlDatabase",
+            "named": false
+          },
+          {
+            "type": "subscription",
+            "named": false
+          },
+          {
+            "type": "topic",
+            "named": false
+          },
+          {
+            "type": "workload",
+            "named": false
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "argumentList",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "falseLiteralExpr",
     "named": true,
     "fields": {}
@@ -3052,6 +3232,10 @@
         },
         {
           "type": "intLiteralExpr",
+          "named": true
+        },
+        {
+          "type": "interpolatedStringExpr",
           "named": true
         },
         {
@@ -3255,6 +3439,10 @@
         },
         {
           "type": "intLiteralExpr",
+          "named": true
+        },
+        {
+          "type": "interpolatedStringExpr",
           "named": true
         },
         {
@@ -3535,6 +3723,10 @@
           "named": true
         },
         {
+          "type": "interpolatedStringExpr",
+          "named": true
+        },
+        {
           "type": "letExpr",
           "named": true
         },
@@ -3749,6 +3941,95 @@
     }
   },
   {
+    "type": "kindBody",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "domainCall",
+          "named": true
+        },
+        {
+          "type": "domainDeclaration",
+          "named": true
+        },
+        {
+          "type": "kindInstance",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "kindDeclaration",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "argumentList",
+          "named": true
+        },
+        {
+          "type": "kindBody",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "kindInstance",
+    "named": true,
+    "fields": {
+      "kind": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "qualifiedIdentifier",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "qualifiedIdentifier",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "argumentList",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "letExpr",
     "named": true,
     "fields": {},
@@ -3814,6 +4095,10 @@
         },
         {
           "type": "intLiteralExpr",
+          "named": true
+        },
+        {
+          "type": "interpolatedStringExpr",
           "named": true
         },
         {
@@ -4018,6 +4303,10 @@
         },
         {
           "type": "intLiteralExpr",
+          "named": true
+        },
+        {
+          "type": "interpolatedStringExpr",
           "named": true
         },
         {
@@ -4227,6 +4516,10 @@
           "named": true
         },
         {
+          "type": "interpolatedStringExpr",
+          "named": true
+        },
+        {
           "type": "letExpr",
           "named": true
         },
@@ -4419,6 +4712,10 @@
         },
         {
           "type": "intLiteralExpr",
+          "named": true
+        },
+        {
+          "type": "interpolatedStringExpr",
           "named": true
         },
         {
@@ -4628,6 +4925,10 @@
           "named": true
         },
         {
+          "type": "interpolatedStringExpr",
+          "named": true
+        },
+        {
           "type": "letExpr",
           "named": true
         },
@@ -4823,6 +5124,10 @@
             "named": true
           },
           {
+            "type": "interpolatedStringExpr",
+            "named": true
+          },
+          {
             "type": "letExpr",
             "named": true
           },
@@ -5010,6 +5315,10 @@
           },
           {
             "type": "intLiteralExpr",
+            "named": true
+          },
+          {
+            "type": "interpolatedStringExpr",
             "named": true
           },
           {
@@ -5276,6 +5585,10 @@
           "named": true
         },
         {
+          "type": "interpolatedStringExpr",
+          "named": true
+        },
+        {
           "type": "letExpr",
           "named": true
         },
@@ -5497,11 +5810,23 @@
           "named": true
         },
         {
+          "type": "externalDeclaration",
+          "named": true
+        },
+        {
           "type": "importClause",
           "named": true
         },
         {
           "type": "importGlobClause",
+          "named": true
+        },
+        {
+          "type": "kindDeclaration",
+          "named": true
+        },
+        {
+          "type": "kindInstance",
           "named": true
         },
         {
@@ -5534,6 +5859,14 @@
         },
         {
           "type": "useExtensionDeclaration",
+          "named": true
+        },
+        {
+          "type": "useInfrastructureDeclaration",
+          "named": true
+        },
+        {
+          "type": "useTerraformDeclaration",
           "named": true
         },
         {
@@ -5679,6 +6012,10 @@
         },
         {
           "type": "intLiteralExpr",
+          "named": true
+        },
+        {
+          "type": "interpolatedStringExpr",
           "named": true
         },
         {
@@ -5884,6 +6221,10 @@
           },
           {
             "type": "intLiteralExpr",
+            "named": true
+          },
+          {
+            "type": "interpolatedStringExpr",
             "named": true
           },
           {
@@ -6186,6 +6527,10 @@
           "named": true
         },
         {
+          "type": "interpolatedStringExpr",
+          "named": true
+        },
+        {
           "type": "letExpr",
           "named": true
         },
@@ -6389,6 +6734,10 @@
         },
         {
           "type": "intLiteralExpr",
+          "named": true
+        },
+        {
+          "type": "interpolatedStringExpr",
           "named": true
         },
         {
@@ -6627,6 +6976,10 @@
           "named": true
         },
         {
+          "type": "kindInstance",
+          "named": true
+        },
+        {
           "type": "memberPredicate",
           "named": true
         },
@@ -6766,6 +7119,10 @@
         },
         {
           "type": "intLiteralExpr",
+          "named": true
+        },
+        {
+          "type": "interpolatedStringExpr",
           "named": true
         },
         {
@@ -6964,6 +7321,10 @@
             "named": true
           },
           {
+            "type": "interpolatedStringExpr",
+            "named": true
+          },
+          {
             "type": "letExpr",
             "named": true
           },
@@ -7151,6 +7512,10 @@
           },
           {
             "type": "intLiteralExpr",
+            "named": true
+          },
+          {
+            "type": "interpolatedStringExpr",
             "named": true
           },
           {
@@ -7361,6 +7726,10 @@
         },
         {
           "type": "intLiteralExpr",
+          "named": true
+        },
+        {
+          "type": "interpolatedStringExpr",
           "named": true
         },
         {
@@ -7578,6 +7947,10 @@
           "named": true
         },
         {
+          "type": "interpolatedStringExpr",
+          "named": true
+        },
+        {
           "type": "letExpr",
           "named": true
         },
@@ -7778,6 +8151,10 @@
         },
         {
           "type": "intLiteralExpr",
+          "named": true
+        },
+        {
+          "type": "interpolatedStringExpr",
           "named": true
         },
         {
@@ -7988,6 +8365,10 @@
           "named": true
         },
         {
+          "type": "interpolatedStringExpr",
+          "named": true
+        },
+        {
           "type": "letExpr",
           "named": true
         },
@@ -8184,6 +8565,10 @@
         },
         {
           "type": "intLiteralExpr",
+          "named": true
+        },
+        {
+          "type": "interpolatedStringExpr",
           "named": true
         },
         {
@@ -8403,6 +8788,10 @@
         },
         {
           "type": "intLiteralExpr",
+          "named": true
+        },
+        {
+          "type": "interpolatedStringExpr",
           "named": true
         },
         {
@@ -8671,6 +9060,10 @@
           "named": true
         },
         {
+          "type": "interpolatedStringExpr",
+          "named": true
+        },
+        {
           "type": "letExpr",
           "named": true
         },
@@ -8863,6 +9256,10 @@
         },
         {
           "type": "intLiteralExpr",
+          "named": true
+        },
+        {
+          "type": "interpolatedStringExpr",
           "named": true
         },
         {
@@ -9081,6 +9478,10 @@
           },
           {
             "type": "intLiteralExpr",
+            "named": true
+          },
+          {
+            "type": "interpolatedStringExpr",
             "named": true
           },
           {
@@ -9332,6 +9733,10 @@
           "named": true
         },
         {
+          "type": "interpolatedStringExpr",
+          "named": true
+        },
+        {
           "type": "letExpr",
           "named": true
         },
@@ -9524,6 +9929,10 @@
         },
         {
           "type": "intLiteralExpr",
+          "named": true
+        },
+        {
+          "type": "interpolatedStringExpr",
           "named": true
         },
         {
@@ -9734,6 +10143,10 @@
         },
         {
           "type": "intLiteralExpr",
+          "named": true
+        },
+        {
+          "type": "interpolatedStringExpr",
           "named": true
         },
         {
@@ -9985,6 +10398,10 @@
         },
         {
           "type": "intLiteralExpr",
+          "named": true
+        },
+        {
+          "type": "interpolatedStringExpr",
           "named": true
         },
         {
@@ -10251,6 +10668,10 @@
             "named": true
           },
           {
+            "type": "interpolatedStringExpr",
+            "named": true
+          },
+          {
             "type": "letExpr",
             "named": true
           },
@@ -10439,6 +10860,10 @@
         },
         {
           "type": "intLiteralExpr",
+          "named": true
+        },
+        {
+          "type": "interpolatedStringExpr",
           "named": true
         },
         {
@@ -10660,6 +11085,10 @@
           "named": true
         },
         {
+          "type": "interpolatedStringExpr",
+          "named": true
+        },
+        {
           "type": "letExpr",
           "named": true
         },
@@ -10860,6 +11289,10 @@
           "named": true
         },
         {
+          "type": "interpolatedStringExpr",
+          "named": true
+        },
+        {
           "type": "letExpr",
           "named": true
         },
@@ -11052,6 +11485,10 @@
         },
         {
           "type": "intLiteralExpr",
+          "named": true
+        },
+        {
+          "type": "interpolatedStringExpr",
           "named": true
         },
         {
@@ -11479,6 +11916,10 @@
           "named": true
         },
         {
+          "type": "interpolatedStringExpr",
+          "named": true
+        },
+        {
           "type": "letExpr",
           "named": true
         },
@@ -11763,6 +12204,10 @@
           "named": true
         },
         {
+          "type": "interpolatedStringExpr",
+          "named": true
+        },
+        {
           "type": "letExpr",
           "named": true
         },
@@ -12006,6 +12451,10 @@
         },
         {
           "type": "intLiteralExpr",
+          "named": true
+        },
+        {
+          "type": "interpolatedStringExpr",
           "named": true
         },
         {
@@ -12297,6 +12746,10 @@
           "named": true
         },
         {
+          "type": "interpolatedStringExpr",
+          "named": true
+        },
+        {
           "type": "letExpr",
           "named": true
         },
@@ -12466,6 +12919,44 @@
     }
   },
   {
+    "type": "useInfrastructureDeclaration",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "stringConstant",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "useTerraformDeclaration",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "stringConstant",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "whenGenerator",
     "named": true,
     "fields": {
@@ -12527,6 +13018,10 @@
           },
           {
             "type": "intLiteralExpr",
+            "named": true
+          },
+          {
+            "type": "interpolatedStringExpr",
             "named": true
           },
           {
@@ -12996,6 +13491,10 @@
     "named": false
   },
   {
+    "type": "alert",
+    "named": false
+  },
+  {
     "type": "also",
     "named": false
   },
@@ -13037,6 +13536,18 @@
     "extra": true
   },
   {
+    "type": "bucket",
+    "named": false
+  },
+  {
+    "type": "cache",
+    "named": false
+  },
+  {
+    "type": "certificate",
+    "named": false
+  },
+  {
     "type": "check",
     "named": false
   },
@@ -13046,6 +13557,10 @@
   },
   {
     "type": "collation",
+    "named": false
+  },
+  {
+    "type": "collection",
     "named": false
   },
   {
@@ -13101,6 +13616,10 @@
     "named": false
   },
   {
+    "type": "encryptionKey",
+    "named": false
+  },
+  {
     "type": "endpoint",
     "named": false
   },
@@ -13110,6 +13629,10 @@
   },
   {
     "type": "enum",
+    "named": false
+  },
+  {
+    "type": "environment",
     "named": false
   },
   {
@@ -13225,8 +13748,16 @@
     "named": false
   },
   {
+    "type": "hostname",
+    "named": false
+  },
+  {
     "type": "identifier",
     "named": true
+  },
+  {
+    "type": "identity",
+    "named": false
   },
   {
     "type": "if",
@@ -13249,12 +13780,24 @@
     "named": false
   },
   {
+    "type": "infrastructure",
+    "named": false
+  },
+  {
+    "type": "ingress",
+    "named": false
+  },
+  {
     "type": "intLiteralExpr",
     "named": true
   },
   {
     "type": "interceptor",
     "named": false
+  },
+  {
+    "type": "interpolatedStringExpr",
+    "named": true
   },
   {
     "type": "invariant",
@@ -13270,6 +13813,10 @@
   },
   {
     "type": "job",
+    "named": false
+  },
+  {
+    "type": "kind",
     "named": false
   },
   {
@@ -13317,6 +13864,14 @@
     "named": false
   },
   {
+    "type": "native",
+    "named": false
+  },
+  {
+    "type": "network",
+    "named": false
+  },
+  {
     "type": "new",
     "named": false
   },
@@ -13327,6 +13882,10 @@
   {
     "type": "nothingType",
     "named": true
+  },
+  {
+    "type": "notification",
+    "named": false
   },
   {
     "type": "null",
@@ -13361,11 +13920,19 @@
     "named": false
   },
   {
+    "type": "output",
+    "named": false
+  },
+  {
     "type": "override",
     "named": false
   },
   {
     "type": "page",
+    "named": false
+  },
+  {
+    "type": "parameter",
     "named": false
   },
   {
@@ -13405,6 +13972,10 @@
     "named": false
   },
   {
+    "type": "provider",
+    "named": false
+  },
+  {
     "type": "publisher",
     "named": false
   },
@@ -13414,6 +13985,10 @@
   },
   {
     "type": "query",
+    "named": false
+  },
+  {
+    "type": "queue",
     "named": false
   },
   {
@@ -13438,6 +14013,10 @@
   },
   {
     "type": "referenceData",
+    "named": false
+  },
+  {
+    "type": "registry",
     "named": false
   },
   {
@@ -13481,11 +14060,19 @@
     "named": false
   },
   {
+    "type": "scheduler",
+    "named": false
+  },
+  {
     "type": "schema",
     "named": false
   },
   {
     "type": "screen",
+    "named": false
+  },
+  {
+    "type": "secret",
     "named": false
   },
   {
@@ -13517,6 +14104,14 @@
     "named": false
   },
   {
+    "type": "site",
+    "named": false
+  },
+  {
+    "type": "sqlDatabase",
+    "named": false
+  },
+  {
     "type": "state",
     "named": false
   },
@@ -13545,11 +14140,19 @@
     "named": false
   },
   {
+    "type": "subscription",
+    "named": false
+  },
+  {
     "type": "super",
     "named": false
   },
   {
     "type": "table",
+    "named": false
+  },
+  {
+    "type": "terraform",
     "named": false
   },
   {
@@ -13570,6 +14173,10 @@
   },
   {
     "type": "token",
+    "named": false
+  },
+  {
+    "type": "topic",
     "named": false
   },
   {
@@ -13630,6 +14237,10 @@
   },
   {
     "type": "when",
+    "named": false
+  },
+  {
+    "type": "workload",
     "named": false
   },
   {

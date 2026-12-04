@@ -1,0 +1,729 @@
+========================================
+Infrastructure entry file
+========================================
+project(id: "shop.infra", version: "1.0.0")
+module shop.infra
+import "kinds.acore"
+use infrastructure Shared from "shared"
+use terraform Legacy from "legacy"
+
+provider cloud(kind: ProviderKind.aws, default: true)
+parameter stagingAccount(type: String)
+bucket uploads(access: BucketAccess.private, expire: [rule(prefix: "tmp/", after: 7d)])
+queue orders(visibility: 30s, deadLetter: deadLetter(after: 5))
+topic orderEvents()
+subscription fulfilment(topic: Topics.orderEvents, queue: Queues.orders)
+collection sessions(key: .id, expiry: .expiresAt)
+cache hot(maxBytes: 64Mi)
+secret paymentKey(purpose: SecretPurpose.authenticateHttp)
+encryptionKey dataKey()
+sqlDatabase main(project: "database", engine: SqlEngine.postgres17)
+environment production(mode: EnvironmentMode.live, protected: true) {
+  parameter productionAccount(value: "123456789012")
+  provider cloud(region: "ap-south-1", account: Parameters.productionAccount)
+  override bucket Buckets.uploads(options: Aws.S3.Bucket(tieringAfter: 30d))
+  override UploadPipeline UploadPipelines.avatars(maxBytes: 2Mi)
+}
+output uploadsBucket(value: $"s3://{Buckets.uploads.name}/{{raw}}")
+
+----------------------------------------
+
+(module
+  (domainCall
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (slStringLiteralExpr
+          (slStringLiteralPart)))
+      (namedArgument
+        (identifier)
+        (slStringLiteralExpr
+          (slStringLiteralPart)))))
+  (moduleHeader
+    (moduleClause
+      (qualifiedIdentifier
+        (identifier)
+        (identifier))))
+  (importClause
+    (stringConstant
+      (slStringLiteralPart)))
+  (useInfrastructureDeclaration
+    (identifier)
+    (stringConstant
+      (slStringLiteralPart)))
+  (useTerraformDeclaration
+    (identifier)
+    (stringConstant
+      (slStringLiteralPart)))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (unqualifiedAccessExpr
+            (identifier))
+          (identifier)))
+      (namedArgument
+        (identifier)
+        (trueLiteralExpr))))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (unqualifiedAccessExpr
+          (identifier)))))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (unqualifiedAccessExpr
+            (identifier))
+          (identifier)))
+      (namedArgument
+        (identifier)
+        (listExpr
+          (unqualifiedAccessExpr
+            (identifier)
+            (argumentList
+              (namedArgument
+                (identifier)
+                (slStringLiteralExpr
+                  (slStringLiteralPart)))
+              (namedArgument
+                (identifier)
+                (unitLiteralExpr))))))))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (unitLiteralExpr))
+      (namedArgument
+        (identifier)
+        (unqualifiedAccessExpr
+          (identifier)
+          (argumentList
+            (namedArgument
+              (identifier)
+              (intLiteralExpr)))))))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (unqualifiedAccessExpr
+            (identifier))
+          (identifier)))
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (unqualifiedAccessExpr
+            (identifier))
+          (identifier)))))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (implicitMemberExpr
+          (identifier)))
+      (namedArgument
+        (identifier)
+        (implicitMemberExpr
+          (identifier)))))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (unitLiteralExpr))))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (unqualifiedAccessExpr
+            (identifier))
+          (identifier)))))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (slStringLiteralExpr
+          (slStringLiteralPart)))
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (unqualifiedAccessExpr
+            (identifier))
+          (identifier)))))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (unqualifiedAccessExpr
+            (identifier))
+          (identifier)))
+      (namedArgument
+        (identifier)
+        (trueLiteralExpr)))
+    (objectBody
+      (domainDeclaration
+        (qualifiedIdentifier
+          (identifier))
+        (argumentList
+          (namedArgument
+            (identifier)
+            (slStringLiteralExpr
+              (slStringLiteralPart)))))
+      (domainDeclaration
+        (qualifiedIdentifier
+          (identifier))
+        (argumentList
+          (namedArgument
+            (identifier)
+            (slStringLiteralExpr
+              (slStringLiteralPart)))
+          (namedArgument
+            (identifier)
+            (qualifiedAccessExpr
+              (unqualifiedAccessExpr
+                (identifier))
+              (identifier)))))
+      (domainDeclaration
+        (qualifiedIdentifier
+          (identifier)
+          (identifier))
+        (argumentList
+          (namedArgument
+            (identifier)
+            (qualifiedAccessExpr
+              (qualifiedAccessExpr
+                (unqualifiedAccessExpr
+                  (identifier))
+                (identifier))
+              (identifier)
+              (argumentList
+                (namedArgument
+                  (identifier)
+                  (unitLiteralExpr)))))))
+      (kindInstance
+        (qualifiedIdentifier
+          (identifier))
+        (qualifiedIdentifier
+          (identifier)
+          (identifier))
+        (argumentList
+          (namedArgument
+            (identifier)
+            (unitLiteralExpr))))))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (interpolatedStringExpr)))))
+
+========================================
+Infrastructure composite kinds
+========================================
+kind UploadPipeline(maxBytes: Size, retention: Duration(default: 7d)) {
+  bucket files(access: Args.access, encryption: Args.key)
+  queue events(visibility: 60s)
+  Archive cold(retention: Args.retention)
+  notify(from: Buckets.files, events: [BucketEvent.created], to: Queues.events)
+  output filesBucket(value: Buckets.files.name)
+}
+UploadPipeline avatars(maxBytes: 5Mi)
+Shared.UploadPipeline documents(maxBytes: 50Mi, on: Providers.archive)
+
+----------------------------------------
+
+(module
+  (kindDeclaration
+    (identifier)
+    (argumentList
+      (namedArgument
+        (identifier)
+        (unqualifiedAccessExpr
+          (identifier)))
+      (namedArgument
+        (identifier)
+        (unqualifiedAccessExpr
+          (identifier)
+          (argumentList
+            (namedArgument
+              (identifier)
+              (unitLiteralExpr))))))
+    (kindBody
+      (domainDeclaration
+        (qualifiedIdentifier
+          (identifier))
+        (argumentList
+          (namedArgument
+            (identifier)
+            (qualifiedAccessExpr
+              (unqualifiedAccessExpr
+                (identifier))
+              (identifier)))
+          (namedArgument
+            (identifier)
+            (qualifiedAccessExpr
+              (unqualifiedAccessExpr
+                (identifier))
+              (identifier)))))
+      (domainDeclaration
+        (qualifiedIdentifier
+          (identifier))
+        (argumentList
+          (namedArgument
+            (identifier)
+            (unitLiteralExpr))))
+      (kindInstance
+        (qualifiedIdentifier
+          (identifier))
+        (qualifiedIdentifier
+          (identifier))
+        (argumentList
+          (namedArgument
+            (identifier)
+            (qualifiedAccessExpr
+              (unqualifiedAccessExpr
+                (identifier))
+              (identifier)))))
+      (domainCall
+        (qualifiedIdentifier
+          (identifier))
+        (argumentList
+          (namedArgument
+            (identifier)
+            (qualifiedAccessExpr
+              (unqualifiedAccessExpr
+                (identifier))
+              (identifier)))
+          (namedArgument
+            (identifier)
+            (listExpr
+              (qualifiedAccessExpr
+                (unqualifiedAccessExpr
+                  (identifier))
+                (identifier))))
+          (namedArgument
+            (identifier)
+            (qualifiedAccessExpr
+              (unqualifiedAccessExpr
+                (identifier))
+              (identifier)))))
+      (domainDeclaration
+        (qualifiedIdentifier
+          (identifier))
+        (argumentList
+          (namedArgument
+            (identifier)
+            (qualifiedAccessExpr
+              (qualifiedAccessExpr
+                (unqualifiedAccessExpr
+                  (identifier))
+                (identifier))
+              (identifier)))))))
+  (kindInstance
+    (qualifiedIdentifier
+      (identifier))
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (unitLiteralExpr))))
+  (kindInstance
+    (qualifiedIdentifier
+      (identifier)
+      (identifier))
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (unitLiteralExpr))
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (unqualifiedAccessExpr
+            (identifier))
+          (identifier))))))
+
+========================================
+Infrastructure later-phase forms
+========================================
+external bucket legacy(id: "arn:aws:s3:::legacy")
+terraform(evidence: TerraformEvidence.plan, vars: ["prod.tfvars"])
+workload api(backend: "backend", runtime: WorkloadRuntime.container, memory: 512Mi, runAs: Natives.role) {
+  bind(resource: "files", to: Buckets.uploads)
+}
+scheduler jobs()
+identity users(kind: IdentityKind.cognito)
+site web(frontend: "frontend", hostnames: [Hostnames.www])
+network main(addressSpace: "10.0.0.0/16", egress: true)
+ingress edge(routes: [route(path: "/", to: Workloads.api)], certificate: Certificates.tls)
+hostname www(fqdn: "www.example.com", zone: "example.com")
+certificate tls(hostnames: [Hostnames.www])
+registry images(keep: 20)
+native raw(type: "AWS::SNS::Topic", properties: {displayName: "orders"})
+notification ops(channel: NotificationChannel.email, target: "ops@example.com")
+alert slow(metric: Metric.queueDepth(queue: Queues.orders), above: 100, for: 5m, notify: [Notifications.ops])
+notify(from: Buckets.uploads, events: [BucketEvent.created], to: Queues.orders, prefix: "in/")
+
+----------------------------------------
+
+(module
+  (externalDeclaration
+    (identifier)
+    (argumentList
+      (namedArgument
+        (identifier)
+        (slStringLiteralExpr
+          (slStringLiteralPart)))))
+  (domainCall
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (unqualifiedAccessExpr
+            (identifier))
+          (identifier)))
+      (namedArgument
+        (identifier)
+        (listExpr
+          (slStringLiteralExpr
+            (slStringLiteralPart))))))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (slStringLiteralExpr
+          (slStringLiteralPart)))
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (unqualifiedAccessExpr
+            (identifier))
+          (identifier)))
+      (namedArgument
+        (identifier)
+        (unitLiteralExpr))
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (unqualifiedAccessExpr
+            (identifier))
+          (identifier))))
+    (objectBody
+      (objectElement
+        (unqualifiedAccessExpr
+          (identifier)
+          (argumentList
+            (namedArgument
+              (identifier)
+              (slStringLiteralExpr
+                (slStringLiteralPart)))
+            (namedArgument
+              (identifier)
+              (qualifiedAccessExpr
+                (unqualifiedAccessExpr
+                  (identifier))
+                (identifier))))))))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (unqualifiedAccessExpr
+            (identifier))
+          (identifier)))))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (slStringLiteralExpr
+          (slStringLiteralPart)))
+      (namedArgument
+        (identifier)
+        (listExpr
+          (qualifiedAccessExpr
+            (unqualifiedAccessExpr
+              (identifier))
+            (identifier))))))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (slStringLiteralExpr
+          (slStringLiteralPart)))
+      (namedArgument
+        (identifier)
+        (trueLiteralExpr))))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (listExpr
+          (unqualifiedAccessExpr
+            (identifier)
+            (argumentList
+              (namedArgument
+                (identifier)
+                (slStringLiteralExpr
+                  (slStringLiteralPart)))
+              (namedArgument
+                (identifier)
+                (qualifiedAccessExpr
+                  (unqualifiedAccessExpr
+                    (identifier))
+                  (identifier)))))))
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (unqualifiedAccessExpr
+            (identifier))
+          (identifier)))))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (slStringLiteralExpr
+          (slStringLiteralPart)))
+      (namedArgument
+        (identifier)
+        (slStringLiteralExpr
+          (slStringLiteralPart)))))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (listExpr
+          (qualifiedAccessExpr
+            (unqualifiedAccessExpr
+              (identifier))
+            (identifier))))))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (intLiteralExpr))))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (slStringLiteralExpr
+          (slStringLiteralPart)))
+      (namedArgument
+        (identifier)
+        (objectLiteralExpr
+          (objectLiteralEntry
+            (identifier)
+            (slStringLiteralExpr
+              (slStringLiteralPart)))))))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (unqualifiedAccessExpr
+            (identifier))
+          (identifier)))
+      (namedArgument
+        (identifier)
+        (slStringLiteralExpr
+          (slStringLiteralPart)))))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (unqualifiedAccessExpr
+            (identifier))
+          (identifier)
+          (argumentList
+            (namedArgument
+              (identifier)
+              (qualifiedAccessExpr
+                (unqualifiedAccessExpr
+                  (identifier))
+                (identifier))))))
+      (namedArgument
+        (identifier)
+        (intLiteralExpr))
+      (namedArgument
+        (identifier)
+        (unitLiteralExpr))
+      (namedArgument
+        (identifier)
+        (listExpr
+          (qualifiedAccessExpr
+            (unqualifiedAccessExpr
+              (identifier))
+            (identifier))))))
+  (domainCall
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (unqualifiedAccessExpr
+            (identifier))
+          (identifier)))
+      (namedArgument
+        (identifier)
+        (listExpr
+          (qualifiedAccessExpr
+            (unqualifiedAccessExpr
+              (identifier))
+            (identifier))))
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (unqualifiedAccessExpr
+            (identifier))
+          (identifier)))
+      (namedArgument
+        (identifier)
+        (slStringLiteralExpr
+          (slStringLiteralPart))))))
+
+========================================
+Infrastructure words stay contextual in other profiles
+========================================
+profile backend 1
+guard admin(kind: GuardKind.role, output: Output.json, queue: 1, topic: 2, network: 3)
+endpoint list(path: "/tasks") {
+  cache(strategy: CacheStrategy.none, ttl: 5s)
+  native(symbol: "list_tasks")
+  status = provider.output
+}
+
+----------------------------------------
+
+(module
+  (profileDeclaration
+    (identifier)
+    (intLiteralExpr))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (unqualifiedAccessExpr
+            (identifier))
+          (identifier)))
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (unqualifiedAccessExpr
+            (identifier))
+          (identifier)))
+      (namedArgument
+        (identifier)
+        (intLiteralExpr))
+      (namedArgument
+        (identifier)
+        (intLiteralExpr))
+      (namedArgument
+        (identifier)
+        (intLiteralExpr))))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (slStringLiteralExpr
+          (slStringLiteralPart))))
+    (objectBody
+      (objectElement
+        (unqualifiedAccessExpr
+          (identifier)
+          (argumentList
+            (namedArgument
+              (identifier)
+              (qualifiedAccessExpr
+                (unqualifiedAccessExpr
+                  (identifier))
+                (identifier)))
+            (namedArgument
+              (identifier)
+              (unitLiteralExpr)))))
+      (objectElement
+        (unqualifiedAccessExpr
+          (identifier)
+          (argumentList
+            (namedArgument
+              (identifier)
+              (slStringLiteralExpr
+                (slStringLiteralPart))))))
+      (objectProperty
+        (identifier)
+        (qualifiedAccessExpr
+          (unqualifiedAccessExpr
+            (identifier))
+          (identifier))))))
