@@ -66,6 +66,19 @@
                       ]
                     }
                   ]
+                },
+                {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "SYMBOL",
+                      "name": "domainCall"
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "moduleHeader"
+                    }
+                  ]
                 }
               ]
             },
@@ -126,6 +139,26 @@
               {
                 "type": "SYMBOL",
                 "name": "stylesDeclaration"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "useInfrastructureDeclaration"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "useTerraformDeclaration"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "externalDeclaration"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kindDeclaration"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kindInstance"
               },
               {
                 "type": "SYMBOL",
@@ -865,6 +898,15 @@
         {
           "type": "SYMBOL",
           "name": "assignmentStatement"
+        },
+        {
+          "type": "ALIAS",
+          "content": {
+            "type": "SYMBOL",
+            "name": "_kindInstanceOverride"
+          },
+          "named": true,
+          "value": "kindInstance"
         }
       ]
     },
@@ -2095,6 +2137,10 @@
         {
           "type": "SYMBOL",
           "name": "unitLiteralExpr"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "interpolatedStringExpr"
         }
       ]
     },
@@ -5043,6 +5089,106 @@
               {
                 "type": "STRING",
                 "value": "server"
+              },
+              {
+                "type": "STRING",
+                "value": "provider"
+              },
+              {
+                "type": "STRING",
+                "value": "environment"
+              },
+              {
+                "type": "STRING",
+                "value": "parameter"
+              },
+              {
+                "type": "STRING",
+                "value": "bucket"
+              },
+              {
+                "type": "STRING",
+                "value": "queue"
+              },
+              {
+                "type": "STRING",
+                "value": "topic"
+              },
+              {
+                "type": "STRING",
+                "value": "subscription"
+              },
+              {
+                "type": "STRING",
+                "value": "collection"
+              },
+              {
+                "type": "STRING",
+                "value": "cache"
+              },
+              {
+                "type": "STRING",
+                "value": "sqlDatabase"
+              },
+              {
+                "type": "STRING",
+                "value": "secret"
+              },
+              {
+                "type": "STRING",
+                "value": "encryptionKey"
+              },
+              {
+                "type": "STRING",
+                "value": "scheduler"
+              },
+              {
+                "type": "STRING",
+                "value": "identity"
+              },
+              {
+                "type": "STRING",
+                "value": "workload"
+              },
+              {
+                "type": "STRING",
+                "value": "site"
+              },
+              {
+                "type": "STRING",
+                "value": "network"
+              },
+              {
+                "type": "STRING",
+                "value": "ingress"
+              },
+              {
+                "type": "STRING",
+                "value": "hostname"
+              },
+              {
+                "type": "STRING",
+                "value": "certificate"
+              },
+              {
+                "type": "STRING",
+                "value": "registry"
+              },
+              {
+                "type": "STRING",
+                "value": "native"
+              },
+              {
+                "type": "STRING",
+                "value": "alert"
+              },
+              {
+                "type": "STRING",
+                "value": "notification"
+              },
+              {
+                "type": "STRING",
+                "value": "output"
               }
             ]
           },
@@ -5793,6 +5939,350 @@
         }
       ]
     },
+    "useInfrastructureDeclaration": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "use"
+        },
+        {
+          "type": "STRING",
+          "value": "infrastructure"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "identifier"
+        },
+        {
+          "type": "STRING",
+          "value": "from"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "stringConstant"
+        }
+      ]
+    },
+    "useTerraformDeclaration": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "use"
+        },
+        {
+          "type": "STRING",
+          "value": "terraform"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "identifier"
+        },
+        {
+          "type": "STRING",
+          "value": "from"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "stringConstant"
+        }
+      ]
+    },
+    "externalDeclaration": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "external"
+        },
+        {
+          "type": "FIELD",
+          "name": "kind",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "provider"
+              },
+              {
+                "type": "STRING",
+                "value": "environment"
+              },
+              {
+                "type": "STRING",
+                "value": "parameter"
+              },
+              {
+                "type": "STRING",
+                "value": "bucket"
+              },
+              {
+                "type": "STRING",
+                "value": "queue"
+              },
+              {
+                "type": "STRING",
+                "value": "topic"
+              },
+              {
+                "type": "STRING",
+                "value": "subscription"
+              },
+              {
+                "type": "STRING",
+                "value": "collection"
+              },
+              {
+                "type": "STRING",
+                "value": "cache"
+              },
+              {
+                "type": "STRING",
+                "value": "sqlDatabase"
+              },
+              {
+                "type": "STRING",
+                "value": "secret"
+              },
+              {
+                "type": "STRING",
+                "value": "encryptionKey"
+              },
+              {
+                "type": "STRING",
+                "value": "scheduler"
+              },
+              {
+                "type": "STRING",
+                "value": "identity"
+              },
+              {
+                "type": "STRING",
+                "value": "workload"
+              },
+              {
+                "type": "STRING",
+                "value": "site"
+              },
+              {
+                "type": "STRING",
+                "value": "network"
+              },
+              {
+                "type": "STRING",
+                "value": "ingress"
+              },
+              {
+                "type": "STRING",
+                "value": "hostname"
+              },
+              {
+                "type": "STRING",
+                "value": "certificate"
+              },
+              {
+                "type": "STRING",
+                "value": "registry"
+              },
+              {
+                "type": "STRING",
+                "value": "native"
+              },
+              {
+                "type": "STRING",
+                "value": "alert"
+              },
+              {
+                "type": "STRING",
+                "value": "notification"
+              },
+              {
+                "type": "STRING",
+                "value": "output"
+              }
+            ]
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "name",
+          "content": {
+            "type": "SYMBOL",
+            "name": "identifier"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "argumentList"
+        }
+      ]
+    },
+    "kindDeclaration": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "kind"
+        },
+        {
+          "type": "FIELD",
+          "name": "name",
+          "content": {
+            "type": "SYMBOL",
+            "name": "identifier"
+          }
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "argumentList"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "SYMBOL",
+          "name": "kindBody"
+        }
+      ]
+    },
+    "kindBody": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "{"
+        },
+        {
+          "type": "REPEAT",
+          "content": {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SYMBOL",
+                "name": "domainDeclaration"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "kindInstance"
+              },
+              {
+                "type": "SYMBOL",
+                "name": "domainCall"
+              }
+            ]
+          }
+        },
+        {
+          "type": "STRING",
+          "value": "}"
+        }
+      ]
+    },
+    "kindInstance": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "override"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "FIELD",
+          "name": "kind",
+          "content": {
+            "type": "SYMBOL",
+            "name": "qualifiedIdentifier"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "name",
+          "content": {
+            "type": "SYMBOL",
+            "name": "qualifiedIdentifier"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "argumentList"
+        }
+      ]
+    },
+    "_kindInstanceOverride": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "STRING",
+          "value": "override"
+        },
+        {
+          "type": "FIELD",
+          "name": "kind",
+          "content": {
+            "type": "SYMBOL",
+            "name": "qualifiedIdentifier"
+          }
+        },
+        {
+          "type": "FIELD",
+          "name": "name",
+          "content": {
+            "type": "SYMBOL",
+            "name": "qualifiedIdentifier"
+          }
+        },
+        {
+          "type": "SYMBOL",
+          "name": "argumentList"
+        }
+      ]
+    },
+    "interpolatedStringExpr": {
+      "type": "TOKEN",
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "STRING",
+            "value": "$\""
+          },
+          {
+            "type": "REPEAT",
+            "content": {
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "PATTERN",
+                  "value": "[^\"\\\\\\n]"
+                },
+                {
+                  "type": "PATTERN",
+                  "value": "\\\\."
+                }
+              ]
+            }
+          },
+          {
+            "type": "STRING",
+            "value": "\""
+          }
+        ]
+      }
+    },
     "assignmentStatement": {
       "type": "SEQ",
       "members": [
@@ -6009,6 +6499,110 @@
               {
                 "type": "STRING",
                 "value": "sequence"
+              },
+              {
+                "type": "STRING",
+                "value": "provider"
+              },
+              {
+                "type": "STRING",
+                "value": "environment"
+              },
+              {
+                "type": "STRING",
+                "value": "parameter"
+              },
+              {
+                "type": "STRING",
+                "value": "bucket"
+              },
+              {
+                "type": "STRING",
+                "value": "queue"
+              },
+              {
+                "type": "STRING",
+                "value": "topic"
+              },
+              {
+                "type": "STRING",
+                "value": "subscription"
+              },
+              {
+                "type": "STRING",
+                "value": "collection"
+              },
+              {
+                "type": "STRING",
+                "value": "cache"
+              },
+              {
+                "type": "STRING",
+                "value": "sqlDatabase"
+              },
+              {
+                "type": "STRING",
+                "value": "secret"
+              },
+              {
+                "type": "STRING",
+                "value": "encryptionKey"
+              },
+              {
+                "type": "STRING",
+                "value": "scheduler"
+              },
+              {
+                "type": "STRING",
+                "value": "identity"
+              },
+              {
+                "type": "STRING",
+                "value": "workload"
+              },
+              {
+                "type": "STRING",
+                "value": "site"
+              },
+              {
+                "type": "STRING",
+                "value": "network"
+              },
+              {
+                "type": "STRING",
+                "value": "ingress"
+              },
+              {
+                "type": "STRING",
+                "value": "hostname"
+              },
+              {
+                "type": "STRING",
+                "value": "certificate"
+              },
+              {
+                "type": "STRING",
+                "value": "registry"
+              },
+              {
+                "type": "STRING",
+                "value": "native"
+              },
+              {
+                "type": "STRING",
+                "value": "alert"
+              },
+              {
+                "type": "STRING",
+                "value": "notification"
+              },
+              {
+                "type": "STRING",
+                "value": "output"
+              },
+              {
+                "type": "STRING",
+                "value": "kind"
               }
             ]
           },
@@ -6232,6 +6826,110 @@
               {
                 "type": "STRING",
                 "value": "value"
+              },
+              {
+                "type": "STRING",
+                "value": "provider"
+              },
+              {
+                "type": "STRING",
+                "value": "environment"
+              },
+              {
+                "type": "STRING",
+                "value": "parameter"
+              },
+              {
+                "type": "STRING",
+                "value": "bucket"
+              },
+              {
+                "type": "STRING",
+                "value": "queue"
+              },
+              {
+                "type": "STRING",
+                "value": "topic"
+              },
+              {
+                "type": "STRING",
+                "value": "subscription"
+              },
+              {
+                "type": "STRING",
+                "value": "collection"
+              },
+              {
+                "type": "STRING",
+                "value": "cache"
+              },
+              {
+                "type": "STRING",
+                "value": "sqlDatabase"
+              },
+              {
+                "type": "STRING",
+                "value": "secret"
+              },
+              {
+                "type": "STRING",
+                "value": "encryptionKey"
+              },
+              {
+                "type": "STRING",
+                "value": "scheduler"
+              },
+              {
+                "type": "STRING",
+                "value": "identity"
+              },
+              {
+                "type": "STRING",
+                "value": "workload"
+              },
+              {
+                "type": "STRING",
+                "value": "site"
+              },
+              {
+                "type": "STRING",
+                "value": "network"
+              },
+              {
+                "type": "STRING",
+                "value": "ingress"
+              },
+              {
+                "type": "STRING",
+                "value": "hostname"
+              },
+              {
+                "type": "STRING",
+                "value": "certificate"
+              },
+              {
+                "type": "STRING",
+                "value": "registry"
+              },
+              {
+                "type": "STRING",
+                "value": "native"
+              },
+              {
+                "type": "STRING",
+                "value": "alert"
+              },
+              {
+                "type": "STRING",
+                "value": "notification"
+              },
+              {
+                "type": "STRING",
+                "value": "output"
+              },
+              {
+                "type": "STRING",
+                "value": "kind"
               }
             ]
           },
@@ -6307,6 +7005,110 @@
               {
                 "type": "STRING",
                 "value": "route"
+              },
+              {
+                "type": "STRING",
+                "value": "provider"
+              },
+              {
+                "type": "STRING",
+                "value": "environment"
+              },
+              {
+                "type": "STRING",
+                "value": "parameter"
+              },
+              {
+                "type": "STRING",
+                "value": "bucket"
+              },
+              {
+                "type": "STRING",
+                "value": "queue"
+              },
+              {
+                "type": "STRING",
+                "value": "topic"
+              },
+              {
+                "type": "STRING",
+                "value": "subscription"
+              },
+              {
+                "type": "STRING",
+                "value": "collection"
+              },
+              {
+                "type": "STRING",
+                "value": "cache"
+              },
+              {
+                "type": "STRING",
+                "value": "sqlDatabase"
+              },
+              {
+                "type": "STRING",
+                "value": "secret"
+              },
+              {
+                "type": "STRING",
+                "value": "encryptionKey"
+              },
+              {
+                "type": "STRING",
+                "value": "scheduler"
+              },
+              {
+                "type": "STRING",
+                "value": "identity"
+              },
+              {
+                "type": "STRING",
+                "value": "workload"
+              },
+              {
+                "type": "STRING",
+                "value": "site"
+              },
+              {
+                "type": "STRING",
+                "value": "network"
+              },
+              {
+                "type": "STRING",
+                "value": "ingress"
+              },
+              {
+                "type": "STRING",
+                "value": "hostname"
+              },
+              {
+                "type": "STRING",
+                "value": "certificate"
+              },
+              {
+                "type": "STRING",
+                "value": "registry"
+              },
+              {
+                "type": "STRING",
+                "value": "native"
+              },
+              {
+                "type": "STRING",
+                "value": "alert"
+              },
+              {
+                "type": "STRING",
+                "value": "notification"
+              },
+              {
+                "type": "STRING",
+                "value": "output"
+              },
+              {
+                "type": "STRING",
+                "value": "kind"
               }
             ]
           },
@@ -6403,6 +7205,26 @@
               {
                 "type": "STRING",
                 "value": "gib"
+              },
+              {
+                "type": "STRING",
+                "value": "B"
+              },
+              {
+                "type": "STRING",
+                "value": "Ki"
+              },
+              {
+                "type": "STRING",
+                "value": "Mi"
+              },
+              {
+                "type": "STRING",
+                "value": "Gi"
+              },
+              {
+                "type": "STRING",
+                "value": "Ti"
               }
             ]
           }
@@ -6892,6 +7714,9 @@
     [
       "_propertyName",
       "_callName"
+    ],
+    [
+      "module"
     ]
   ],
   "precedences": [],

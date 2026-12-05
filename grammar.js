@@ -1,6 +1,11 @@
 // Acore syntax adapter. The vendored Pkl syntax/scanner retains its Apache-2.0
 // license. Domain nodes are syntax only; acore-lsp owns semantic validation.
 const pkl = require('./vendor/pkl/grammar');
+// Infrastructure profile (acore-infrastructure/v1, IF0 part 10 section 8): named
+// declaration words. They are contextual: each (and `kind`) is also accepted as
+// a property, call and argument-label name.
+const infrastructureWords = ['provider', 'environment', 'parameter', 'bucket', 'queue', 'topic', 'subscription', 'collection', 'cache', 'sqlDatabase', 'secret', 'encryptionKey', 'scheduler', 'identity', 'workload', 'site', 'network', 'ingress', 'hostname', 'certificate', 'registry', 'native', 'alert', 'notification', 'output'];
+const infrastructureNames = infrastructureWords.concat(['kind']);
 const commaSep = rule => optional(seq(rule, repeat(seq(',', rule)), optional(',')));
 
 module.exports = grammar(pkl, {
@@ -32,15 +37,20 @@ module.exports = grammar(pkl, {
     [$.typedIdentifier, $._propertyName],
     [$.domainBlock, $._propertyName],
     [$._propertyName, $._callName],
+    [$.module],
   ]),
   rules: {
     module: $ => seq(optional($.shebangComment), optional(choice(
       seq($.profileDeclaration, optional($.moduleHeader)),
-      seq($.moduleHeader, optional($.profileDeclaration)))),
+      seq($.moduleHeader, optional($.profileDeclaration)),
+      // Infrastructure entry files put `project(...)` before `module` (IF0 part 10 section 9).
+      seq($.domainCall, $.moduleHeader))),
       repeat(choice($.importClause, $.importGlobClause,
         $.extendDeclaration, $._moduleMember, $.domainDeclaration,
         $.domainFunction, $.domainBinding, $.domainBlock, $.domainCall,
         $.useContractDeclaration, $.useExtensionDeclaration, $.stylesDeclaration,
+        $.useInfrastructureDeclaration, $.useTerraformDeclaration, $.externalDeclaration,
+        $.kindDeclaration, $.kindInstance,
         $.migrationDeclaration, $.applicationReference, $.workflowStatement))),
     profileDeclaration: $ => seq('profile', choice($.identifier, alias(choice('backend', 'frontend', 'database', 'package', 'extension'), $.identifier)), optional($.intLiteralExpr)),
     extendDeclaration: $ => seq('extend', choice($.qualifiedIdentifier, $.stringConstant), optional($.objectBody)),
@@ -56,7 +66,7 @@ module.exports = grammar(pkl, {
         'materializedView', 'partitionedTable', 'partition', 'function', 'procedure',
         'aggregate', 'trigger', 'foreignDataWrapper', 'foreignServer', 'userMapping',
         'foreignTable', 'evolution', 'referenceData', 'store', 'form_model', 'field',
-        'rule', 'async', 'array', 'server'),
+        'rule', 'async', 'array', 'server', ...infrastructureWords),
       field('name', choice($.qualifiedIdentifier, $.stringConstant)), optional($.argumentList), optional($.typeAnnotation),
       optional($.objectBody), optional(seq('also', $.identifier)))),
     domainFunction: $ => seq(optional('pure'), choice('action', 'fn'),
@@ -79,11 +89,28 @@ module.exports = grammar(pkl, {
     _objectMember: ($, original) => choice(original, $.domainDeclaration,
       $.domainFunction, $.domainBinding, $.domainBlock, $.routeDeclaration, $.namedRouteDeclaration,
       $.routeParameter, $.applicationReference, $.migrationDeclaration, $.workflowStatement,
-      $.updateStatement, $.domainIf, $.assignmentStatement),
+      $.updateStatement, $.domainIf, $.assignmentStatement,
+      alias($._kindInstanceOverride, $.kindInstance)),
     useContractDeclaration: $ => seq('use', 'contract', $.identifier, 'from', $.stringConstant,
       optional(seq('audience', $.stringConstant))),
     useExtensionDeclaration: $ => seq('use', 'extension', $.identifier, 'from', $.stringConstant,
       optional(seq('export', $.stringConstant))),
+    useInfrastructureDeclaration: $ => seq('use', 'infrastructure', $.identifier, 'from', $.stringConstant),
+    useTerraformDeclaration: $ => seq('use', 'terraform', $.identifier, 'from', $.stringConstant),
+    // `external` is reserved in vendored Pkl, so it is matched as its literal token.
+    externalDeclaration: $ => seq('external', field('kind', choice(...infrastructureWords)),
+      field('name', $.identifier), $.argumentList),
+    // `kind Name(params) { ... }`. Plain instances `Kind name(...)` are accepted
+    // only at module level and in kind bodies: in other object bodies the
+    // same token sequence is two Pkl elements (`await job.run()`).
+    kindDeclaration: $ => seq('kind', field('name', $.identifier), optional($.argumentList), $.kindBody),
+    kindBody: $ => seq('{', repeat(choice($.domainDeclaration, $.kindInstance, $.domainCall)), '}'),
+    // The compiler checks the upper-case kind name and refuses instance overrides itself.
+    kindInstance: $ => seq(optional('override'), field('kind', $.qualifiedIdentifier),
+      field('name', $.qualifiedIdentifier), $.argumentList),
+    _kindInstanceOverride: $ => seq('override', field('kind', $.qualifiedIdentifier),
+      field('name', $.qualifiedIdentifier), $.argumentList),
+    interpolatedStringExpr: $ => token(seq('$"', repeat(choice(/[^"\\\n]/, /\\./)), '"')),
     assignmentStatement: $ => seq(field('target', $.qualifiedAccessExpr), '=', $._expr),
     domainIf: $ => prec.right(seq('if', $._expr, $.objectBody, optional(seq('else', choice($.objectBody, $.domainIf))))),
     objectBodyParameters: $ => seq($._parameter, repeat(seq(',', $._parameter)), choice('->', '=>')),
@@ -94,24 +121,27 @@ module.exports = grammar(pkl, {
     _propertyName: $ => choice($.identifier, alias(choice('theme', 'token', 'store', 'form',
       'field', 'rule', 'async', 'array', 'server', 'view', 'route', 'path', 'query',
       'role', 'range', 'domain', 'schema', 'table', 'action', 'event', 'model',
-      'entity', 'projection', 'policy', 'guard', 'state', 'sequence'), $.identifier)),
+      'entity', 'projection', 'policy', 'guard', 'state', 'sequence', ...infrastructureNames), $.identifier)),
     _fieldName: $ => choice($.identifier, alias(choice('class', 'module', 'function',
       'new', 'if', 'else', 'import', 'read', 'for', 'in', 'const', 'fixed', 'local',
       'hidden', 'this', 'super', 'true', 'false', 'null', 'unknown', 'nothing', 'out', 'outer', 'theme', 'token', 'store', 'form',
       'field', 'rule', 'async', 'array', 'server', 'view', 'route', 'path', 'query',
       'role', 'range', 'domain', 'schema', 'table', 'function', 'action', 'event',
-      'model', 'entity', 'projection', 'policy', 'guard', 'state', 'value'), $.identifier)),
+      'model', 'entity', 'projection', 'policy', 'guard', 'state', 'value', ...infrastructureNames), $.identifier)),
     _callName: $ => choice($.identifier, alias(choice('require', 'handle', 'query', 'mutation',
-      'invoke', 'perform', 'function', 'field', 'rule', 'async', 'array', 'server', 'path', 'route'), $.identifier)),
+      'invoke', 'perform', 'function', 'field', 'rule', 'async', 'array', 'server', 'path', 'route',
+      ...infrastructureNames), $.identifier)),
     unqualifiedAccessExpr: $ => seq($._callName, optional(seq(optional($.methodTypeArguments), $.argumentList))),
     qualifiedAccessExpr: $ => prec.left(22, seq(field('receiver', $._expr), choice('.', '?.'),
       $._fieldName, optional(seq(optional($.methodTypeArguments), $.argumentList)))),
     constrainedType: $ => prec.right(30, seq($._type, alias($._open_argument_paren, '('),
       commaSep(choice($.namedArgument, $._expr)), ')')),
     _expr: ($, original) => choice(original, $.listExpr, $.implicitMemberExpr,
-      $.constructorExpr, $.genericExpr, $.objectLiteralExpr, $.pipeLambdaExpr, $.unitLiteralExpr),
+      $.constructorExpr, $.genericExpr, $.objectLiteralExpr, $.pipeLambdaExpr, $.unitLiteralExpr,
+      $.interpolatedStringExpr),
     unitLiteralExpr: $ => token(seq(/[0-9][0-9_]*/, optional(seq('.', /[0-9][0-9_]*/)),
-      choice('ns', 'us', 'ms', 's', 'm', 'h', 'd', 'b', 'kb', 'mb', 'gb', 'kib', 'mib', 'gib'))),
+      choice('ns', 'us', 'ms', 's', 'm', 'h', 'd', 'b', 'kb', 'mb', 'gb', 'kib', 'mib', 'gib',
+        'B', 'Ki', 'Mi', 'Gi', 'Ti'))),
     listExpr: $ => seq('[', commaSep($._expr), ']'),
     implicitMemberExpr: $ => seq('.', $.identifier),
     constructorExpr: $ => prec(23, seq($.qualifiedIdentifier, optional($.typeArgumentList),
