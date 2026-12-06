@@ -1,0 +1,358 @@
+========================================
+Backend imports an infrastructure package
+========================================
+profile backend 1
+project(id: "shop.backend", version: "1.0.0")
+
+use infrastructure Infra from "infra"
+
+resource files(from: Infra.Buckets.uploads)
+resource orders(from: Infra.Queues.orders, payload: Models.Order)
+resource events(from: Infra.Topics.orderEvents, payload: Models.OrderEvent)
+resource sessions(from: Infra.Collections.sessions, item: Models.Session)
+resource hot(from: Infra.Caches.sessions)
+secret payment(from: Infra.Secrets.paymentKey)
+
+----------------------------------------
+
+(module
+  (profileDeclaration
+    (identifier)
+    (intLiteralExpr))
+  (domainCall
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (slStringLiteralExpr
+          (slStringLiteralPart)))
+      (namedArgument
+        (identifier)
+        (slStringLiteralExpr
+          (slStringLiteralPart)))))
+  (useInfrastructureDeclaration
+    (identifier)
+    (stringConstant
+      (slStringLiteralPart)))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (qualifiedAccessExpr
+            (unqualifiedAccessExpr
+              (identifier))
+            (identifier))
+          (identifier)))))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (qualifiedAccessExpr
+            (unqualifiedAccessExpr
+              (identifier))
+            (identifier))
+          (identifier)))
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (unqualifiedAccessExpr
+            (identifier))
+          (identifier)))))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (qualifiedAccessExpr
+            (unqualifiedAccessExpr
+              (identifier))
+            (identifier))
+          (identifier)))
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (unqualifiedAccessExpr
+            (identifier))
+          (identifier)))))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (qualifiedAccessExpr
+            (unqualifiedAccessExpr
+              (identifier))
+            (identifier))
+          (identifier)))
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (unqualifiedAccessExpr
+            (identifier))
+          (identifier)))))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (qualifiedAccessExpr
+            (unqualifiedAccessExpr
+              (identifier))
+            (identifier))
+          (identifier)))))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (qualifiedAccessExpr
+            (unqualifiedAccessExpr
+              (identifier))
+            (identifier))
+          (identifier))))))
+
+========================================
+Backend uses imported resources by name
+========================================
+profile backend 1
+use infrastructure Infra from "infra"
+resource files(from: Infra.Buckets.uploads)
+multipart upload(resource: Resources.files, operation: .store)
+guard owner(kind: GuardKind.ownership, resource: Resources.files, operation: .get)
+secret payment(from: Infra.Secrets.paymentKey, purpose: SecretPurpose.apiKey)
+
+----------------------------------------
+
+(module
+  (profileDeclaration
+    (identifier)
+    (intLiteralExpr))
+  (useInfrastructureDeclaration
+    (identifier)
+    (stringConstant
+      (slStringLiteralPart)))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (qualifiedAccessExpr
+            (unqualifiedAccessExpr
+              (identifier))
+            (identifier))
+          (identifier)))))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (unqualifiedAccessExpr
+            (identifier))
+          (identifier)))
+      (namedArgument
+        (identifier)
+        (implicitMemberExpr
+          (identifier)))))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (unqualifiedAccessExpr
+            (identifier))
+          (identifier)))
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (unqualifiedAccessExpr
+            (identifier))
+          (identifier)))
+      (namedArgument
+        (identifier)
+        (implicitMemberExpr
+          (identifier)))))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (qualifiedAccessExpr
+            (unqualifiedAccessExpr
+              (identifier))
+            (identifier))
+          (identifier)))
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (unqualifiedAccessExpr
+            (identifier))
+          (identifier))))))
+
+========================================
+Infrastructure workload, bind and public output
+========================================
+project(id: "shop.infra", version: "1.0.0")
+module shop.infra
+
+use infrastructure Platform from "platform"
+
+sqlDatabase main(project: "database")
+output apiUrl(value: Workloads.api.url, public: true)
+output mediaBucket(value: Platform.Buckets.media.name)
+workload api(backend: "backend", runtime: WorkloadRuntime.container, memory: 512Mi, instances: 2, ingress: WorkloadIngress.public) {
+  bind(resource: "orders", to: Platform.Queues.orders)
+}
+bind(resource: "db", to: SqlDatabases.main)
+Platform.UploadPipeline uploads(maxBytes: 10Mi)
+
+----------------------------------------
+
+(module
+  (domainCall
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (slStringLiteralExpr
+          (slStringLiteralPart)))
+      (namedArgument
+        (identifier)
+        (slStringLiteralExpr
+          (slStringLiteralPart)))))
+  (moduleHeader
+    (moduleClause
+      (qualifiedIdentifier
+        (identifier)
+        (identifier))))
+  (useInfrastructureDeclaration
+    (identifier)
+    (stringConstant
+      (slStringLiteralPart)))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (slStringLiteralExpr
+          (slStringLiteralPart)))))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (qualifiedAccessExpr
+            (unqualifiedAccessExpr
+              (identifier))
+            (identifier))
+          (identifier)))
+      (namedArgument
+        (identifier)
+        (trueLiteralExpr))))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (qualifiedAccessExpr
+            (qualifiedAccessExpr
+              (unqualifiedAccessExpr
+                (identifier))
+              (identifier))
+            (identifier))
+          (identifier)))))
+  (domainDeclaration
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (slStringLiteralExpr
+          (slStringLiteralPart)))
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (unqualifiedAccessExpr
+            (identifier))
+          (identifier)))
+      (namedArgument
+        (identifier)
+        (unitLiteralExpr))
+      (namedArgument
+        (identifier)
+        (intLiteralExpr))
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (unqualifiedAccessExpr
+            (identifier))
+          (identifier))))
+    (objectBody
+      (objectElement
+        (unqualifiedAccessExpr
+          (identifier)
+          (argumentList
+            (namedArgument
+              (identifier)
+              (slStringLiteralExpr
+                (slStringLiteralPart)))
+            (namedArgument
+              (identifier)
+              (qualifiedAccessExpr
+                (qualifiedAccessExpr
+                  (unqualifiedAccessExpr
+                    (identifier))
+                  (identifier))
+                (identifier))))))))
+  (domainCall
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (slStringLiteralExpr
+          (slStringLiteralPart)))
+      (namedArgument
+        (identifier)
+        (qualifiedAccessExpr
+          (unqualifiedAccessExpr
+            (identifier))
+          (identifier)))))
+  (kindInstance
+    (qualifiedIdentifier
+      (identifier)
+      (identifier))
+    (qualifiedIdentifier
+      (identifier))
+    (argumentList
+      (namedArgument
+        (identifier)
+        (unitLiteralExpr)))))
